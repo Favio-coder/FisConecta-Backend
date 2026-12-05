@@ -101,6 +101,17 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Fisconecta API",
+    "DESCRIPTION": (
+        "Documentación de los endpoints disponibles de Fisconecta. "
+        "Los endpoints protegidos usan autenticación JWT: envía el token "
+        "de acceso en el encabezado `Authorization: Bearer <token>`."
+    ),
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+}
+
 # Reglas del convenio (Ley 28518 y FIS)
 RMV_VIGENTE = 1230
 HORAS_MINIMAS_PRACTICA = 360
