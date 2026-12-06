@@ -36,7 +36,9 @@ class PostularView(APIView):
     def post(self, request, oferta_id):
         oferta = get_object_or_404(Oferta, pk=oferta_id)
         postulacion = services.postular(request.user, oferta)
-        return Response(PostulacionDetalleSerializer(postulacion).data, status=status.HTTP_201_CREATED)
+        #return Response(PostulacionDetalleSerializer(postulacion).data, status=status.HTTP_201_CREATED)
+        return Response(PostulacionDetalleSerializer(postulacion, context={"request": request}).data,
+                        status=status.HTTP_201_CREATED)
 
 
 class PostulacionViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
@@ -56,7 +58,10 @@ class PostulacionViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, views
     def get_queryset(self):
         qs = Postulacion.objects.select_related("oferta__empresa", "oferta__area")
         if self.action == "retrieve":
-            qs = qs.prefetch_related("historial__autor")
+            #qs = qs.prefetch_related("historial__autor")
+
+            # Nueva modificación 
+            qs = qs.prefetch_related("historial__autor", "entrevistas")
         if self.request.user.es_administrador:
             return qs
         return qs.filter(estudiante=self.request.user)
@@ -73,7 +78,8 @@ class PostulacionViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, views
         datos = RetirarSerializer(data=request.data)
         datos.is_valid(raise_exception=True)
         postulacion = services.retirar(self.get_object(), request.user, datos.validated_data["motivo"])
-        return Response(PostulacionDetalleSerializer(postulacion).data)
+        return Response(PostulacionDetalleSerializer(postulacion, context={"request": request}).data)
+
 
     @action(detail=True, methods=["post"], url_path="cambiar-estado", permission_classes=[EsAdministrador])
     def cambiar_estado(self, request, pk=None):
@@ -81,7 +87,8 @@ class PostulacionViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, views
         datos.is_valid(raise_exception=True)
         postulacion = services.cambiar_estado(self.get_object(), datos.validated_data["estado"],
                                               request.user, datos.validated_data["comentario"])
-        return Response(PostulacionDetalleSerializer(postulacion).data)
+        
+        return Response(PostulacionDetalleSerializer(postulacion, context={"request": request}).data)
 
 
     @action(detail=True, methods=["post"], url_path="marcar-vista", permission_classes=[EsAdministrador])
