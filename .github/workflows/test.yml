@@ -2,7 +2,7 @@ name: Test de Django - v1
 
 on: 
   push: 
-  pull_resquest:
+  pull_request:
 
 jobs: 
   test:
