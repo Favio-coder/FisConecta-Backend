@@ -12,6 +12,9 @@ class Notificacion(models.Model):
         RECORDATORIO = "recordatorio", "Recordatorio"
         GENERAL = "general", "General"
 
+        # Feature: Convenios
+        CONVENIO = "convenio", "Convenio de prácticas"
+
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notificaciones")
     tipo = models.CharField(max_length=30, choices=Tipo.choices, default=Tipo.GENERAL)
     titulo = models.CharField(max_length=120)
