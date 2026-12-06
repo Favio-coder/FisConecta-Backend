@@ -3,7 +3,7 @@ from rest_framework import serializers
 from ofertas.serializers import OfertaListaSerializer
 
 from .models import HistorialEstado, Postulacion
-
+from entrevistas.serializers import EntrevistaSerializer
 
 class HistorialEstadoSerializer(serializers.ModelSerializer):
     estado_nuevo_nombre = serializers.CharField(source="get_estado_nuevo_display", read_only=True)
@@ -26,13 +26,24 @@ class PostulacionSerializer(serializers.ModelSerializer):
         fields = ["id", "oferta", "estado", "estado_nombre", "proximo_paso", "vista_por_empresa", "creada_en"]
 
 
+# class PostulacionDetalleSerializer(PostulacionSerializer):
+#     """Panel 'Detalle de postulación': lo anterior + la línea de avance."""
+
+#     historial = HistorialEstadoSerializer(many=True, read_only=True)
+
+#     class Meta(PostulacionSerializer.Meta):
+#         fields = PostulacionSerializer.Meta.fields + ["historial"]
+
+
+# Postulaciones Detalle Serializer
 class PostulacionDetalleSerializer(PostulacionSerializer):
     """Panel 'Detalle de postulación': lo anterior + la línea de avance."""
 
     historial = HistorialEstadoSerializer(many=True, read_only=True)
+    entrevistas = EntrevistaSerializer(many=True, read_only=True)
 
     class Meta(PostulacionSerializer.Meta):
-        fields = PostulacionSerializer.Meta.fields + ["historial"]
+        fields = PostulacionSerializer.Meta.fields + ["historial", "entrevistas"]
 
 
 class CandidatoSerializer(serializers.ModelSerializer):

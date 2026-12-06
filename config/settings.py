@@ -49,6 +49,8 @@ INSTALLED_APPS = [
 ]
 AUTH_USER_MODEL = "cuentas.Usuario"
 
+DEFAULT_FROM_EMAIL = "FIS Conecta <no-responder@fis.edu.pe>"
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
