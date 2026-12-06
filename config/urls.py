@@ -39,6 +39,7 @@ urlpatterns = [
     path("api/v1/", include("postulaciones.urls")),
     path("api/v1/", include("entrevistas.urls")),
     path("api/v1/", include("convenios.urls")),
+    path("api/v1/", include("reportes.urls")),
 ]
 
 if settings.DEBUG:
