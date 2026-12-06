@@ -14,13 +14,16 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import include, path
+
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
     SpectacularSwaggerView,
 )
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -30,5 +33,10 @@ urlpatterns = [
     path('api/v1/auth/', include("cuentas.urls")),
     path("api/v1/catalogos/", include("catalogos.urls")),
     path("api/v1/empresas/", include("empresas.urls")),
-    path("api/v1/ofertas/", include("ofertas.urls"))
+    path("api/v1/ofertas/", include("ofertas.urls")),
+    path("api/v1/estudiantes/", include("perfiles.urls")),
+    path("api/v1/", include("postulaciones.urls")),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
